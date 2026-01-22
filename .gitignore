@@ -1,0 +1,47 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.backup
+.env.production
+.env.local
+
+# Claude Code settings
+/.claude/
+CLAUDE.md
+
+# Backend (Laravel)
+backend/.phpactor.json
+backend/.phpunit.result.cache
+backend/.phpunit.cache
+backend/auth.json
+backend/node_modules
+backend/public/build
+backend/public/hot
+backend/public/storage
+backend/storage/*.key
+backend/storage/pail
+backend/vendor
+backend/database/*.sqlite
+backend/Homestead.json
+backend/Homestead.yaml
+
+# Frontend (React Router)
+frontend/node_modules
+frontend/build
+frontend/.react-router
+
+# Docker
+mysql-data/
