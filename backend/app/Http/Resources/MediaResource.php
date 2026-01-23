@@ -8,8 +8,10 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
-/** @mixin Media */
-class MediaResource extends JsonResource
+/**
+ * @mixin Media
+ */
+final class MediaResource extends JsonResource
 {
     /**
      * @return array<string, mixed>
@@ -17,16 +19,16 @@ class MediaResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'id' => $this->uuid,
             'name' => $this->name,
             'file_name' => $this->file_name,
             'mime_type' => $this->mime_type,
             'size' => $this->size,
             'human_readable_size' => $this->human_readable_size,
             'url' => $this->getUrl(),
-            'thumb_url' => $this->getUrl('thumb'),
+            'thumb_url' => $this->hasGeneratedConversion('thumb') ? $this->getUrl('thumb') : null,
             'collection_name' => $this->collection_name,
-            'created_at' => $this->created_at->toISOString(),
+            'created_at' => $this->created_at?->toISOString(),
         ];
     }
 }

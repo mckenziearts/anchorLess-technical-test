@@ -8,7 +8,7 @@ use App\Enums\DocumentType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Enum;
 
-class UploadDocumentRequest extends FormRequest
+final class UploadDocumentRequest extends FormRequest
 {
     /**
      * @return array<string, array<int, mixed>>

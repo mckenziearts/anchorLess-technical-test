@@ -1,0 +1,140 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-01-23T10:00:00.000Z",
+  "__export_source": "insomnia.desktop",
+  "resources": [
+    {
+      "_id": "wrk_anchorless",
+      "parentId": null,
+      "_type": "workspace",
+      "name": "AnchorLess",
+      "description": "AnchorLess Visa Dossier API"
+    },
+    {
+      "_id": "env_base",
+      "parentId": "wrk_anchorless",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8000/api/v1",
+        "token": ""
+      }
+    },
+    {
+      "_id": "fld_auth",
+      "parentId": "wrk_anchorless",
+      "_type": "request_group",
+      "name": "Auth"
+    },
+    {
+      "_id": "fld_documents",
+      "parentId": "wrk_anchorless",
+      "_type": "request_group",
+      "name": "Documents"
+    },
+    {
+      "_id": "req_register",
+      "parentId": "fld_auth",
+      "_type": "request",
+      "name": "Register",
+      "method": "POST",
+      "url": "{{ _.base_url }}/register",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}"
+      }
+    },
+    {
+      "_id": "req_login",
+      "parentId": "fld_auth",
+      "_type": "request",
+      "name": "Login",
+      "method": "POST",
+      "url": "{{ _.base_url }}/login",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+      }
+    },
+    {
+      "_id": "req_logout",
+      "parentId": "fld_auth",
+      "_type": "request",
+      "name": "Logout",
+      "method": "POST",
+      "url": "{{ _.base_url }}/logout",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ _.token }}" }
+      ],
+      "body": {}
+    },
+    {
+      "_id": "req_me",
+      "parentId": "fld_auth",
+      "_type": "request",
+      "name": "Me",
+      "method": "GET",
+      "url": "{{ _.base_url }}/me",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ _.token }}" }
+      ],
+      "body": {}
+    },
+    {
+      "_id": "req_list_documents",
+      "parentId": "fld_documents",
+      "_type": "request",
+      "name": "List Documents",
+      "method": "GET",
+      "url": "{{ _.base_url }}/documents",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ _.token }}" }
+      ],
+      "body": {}
+    },
+    {
+      "_id": "req_upload_document",
+      "parentId": "fld_documents",
+      "_type": "request",
+      "name": "Upload Document",
+      "method": "POST",
+      "url": "{{ _.base_url }}/documents",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ _.token }}" }
+      ],
+      "body": {
+        "mimeType": "multipart/form-data",
+        "params": [
+          { "name": "file", "type": "file", "fileName": "", "value": "" },
+          { "name": "category", "type": "text", "value": "identity" }
+        ]
+      }
+    },
+    {
+      "_id": "req_delete_document",
+      "parentId": "fld_documents",
+      "_type": "request",
+      "name": "Delete Document",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/documents/1",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ _.token }}" }
+      ],
+      "body": {}
+    }
+  ]
+}

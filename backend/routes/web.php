@@ -6,8 +6,6 @@ declare(strict_types=1);
 // Scramble documentation available at /docs/api
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return response()->json([
-        'message' => 'Welcome to API!'
-    ]);
-});
+Route::get('/', fn () => response()->json([
+    'message' => 'Welcome to API!',
+]));

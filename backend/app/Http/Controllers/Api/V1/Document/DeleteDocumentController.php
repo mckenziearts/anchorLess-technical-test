@@ -8,7 +8,7 @@ use App\Http\Controllers\Api\ApiController;
 use Illuminate\Http\JsonResponse;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
-class DeleteDocumentController extends ApiController
+final class DeleteDocumentController extends ApiController
 {
     public function __invoke(Media $media): JsonResponse
     {

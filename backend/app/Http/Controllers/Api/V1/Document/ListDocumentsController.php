@@ -6,15 +6,19 @@ namespace App\Http\Controllers\Api\V1\Document;
 
 use App\Http\Controllers\Api\ApiController;
 use App\Http\Resources\MediaResource;
+use App\Models\User;
 use App\Models\VisaDocument;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-class ListDocumentsController extends ApiController
+final class ListDocumentsController extends ApiController
 {
     public function __invoke(Request $request): JsonResponse
     {
-        $document = VisaDocument::query()->where('user_id', $request->user()->id)->first();
+        /** @var User $user */
+        $user = $request->user();
+
+        $document = VisaDocument::query()->where('user_id', $user->id)->first();
 
         if (! $document instanceof VisaDocument) {
             return $this->success([

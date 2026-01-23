@@ -19,7 +19,7 @@ describe('List Documents', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->getJson('/api/v1/documents');
 
         $response->assertStatus(200)
@@ -40,13 +40,13 @@ describe('List Documents', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $document = VisaDocument::create(['user_id' => $user->id]);
+        $document = VisaDocument::query()->create(['user_id' => $user->id]);
         $document->addMedia(UploadedFile::fake()->create('passport.jpg', 100, 'image/jpeg'))
             ->toMediaCollection('identity');
         $document->addMedia(UploadedFile::fake()->create('photo.png', 100, 'image/png'))
             ->toMediaCollection('photos');
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->getJson('/api/v1/documents');
 
         $response->assertStatus(200)
@@ -66,11 +66,11 @@ describe('List Documents', function (): void {
         $otherUser = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $otherDocument = VisaDocument::create(['user_id' => $otherUser->id]);
+        $otherDocument = VisaDocument::query()->create(['user_id' => $otherUser->id]);
         $otherDocument->addMedia(UploadedFile::fake()->create('passport.jpg', 100, 'image/jpeg'))
             ->toMediaCollection('identity');
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->getJson('/api/v1/documents');
 
         $response->assertStatus(200)
@@ -92,7 +92,7 @@ describe('Upload Document', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->postJson('/api/v1/documents', [
                 'file' => UploadedFile::fake()->create('passport.jpg', 100, 'image/jpeg'),
                 'category' => 'identity',
@@ -128,7 +128,7 @@ describe('Upload Document', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->postJson('/api/v1/documents', [
                 'file' => UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'),
                 'category' => 'supporting',
@@ -147,26 +147,26 @@ describe('Upload Document', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $this->withHeader('Authorization', 'Bearer ' . $token)
+        $this->withHeader('Authorization', 'Bearer '.$token)
             ->postJson('/api/v1/documents', [
                 'file' => UploadedFile::fake()->create('file1.jpg', 100, 'image/jpeg'),
                 'category' => 'identity',
             ]);
 
-        $this->withHeader('Authorization', 'Bearer ' . $token)
+        $this->withHeader('Authorization', 'Bearer '.$token)
             ->postJson('/api/v1/documents', [
                 'file' => UploadedFile::fake()->create('file2.jpg', 100, 'image/jpeg'),
                 'category' => 'photos',
             ]);
 
-        expect(VisaDocument::where('user_id', $user->id)->count())->toBe(1);
+        expect(VisaDocument::query()->where('user_id', $user->id)->count())->toBe(1);
     });
 
     it('fails without a file', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->postJson('/api/v1/documents', [
                 'category' => 'identity',
             ]);
@@ -179,7 +179,7 @@ describe('Upload Document', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->postJson('/api/v1/documents', [
                 'file' => UploadedFile::fake()->create('file.txt', 100, 'text/plain'),
                 'category' => 'identity',
@@ -193,7 +193,7 @@ describe('Upload Document', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->postJson('/api/v1/documents', [
                 'file' => UploadedFile::fake()->create('large.jpg', 5000, 'image/jpeg'),
                 'category' => 'identity',
@@ -207,7 +207,7 @@ describe('Upload Document', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->postJson('/api/v1/documents', [
                 'file' => UploadedFile::fake()->create('photo.jpg', 100, 'image/jpeg'),
                 'category' => 'invalid_category',
@@ -221,7 +221,7 @@ describe('Upload Document', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->postJson('/api/v1/documents', [
                 'file' => UploadedFile::fake()->create('photo.jpg', 100, 'image/jpeg'),
             ]);
@@ -243,29 +243,29 @@ describe('Delete Document', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $document = VisaDocument::create(['user_id' => $user->id]);
+        $document = VisaDocument::query()->create(['user_id' => $user->id]);
         $media = $document->addMedia(UploadedFile::fake()->create('passport.jpg', 100, 'image/jpeg'))
             ->toMediaCollection('identity');
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
-            ->deleteJson("/api/v1/documents/{$media->id}");
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
+            ->deleteJson('/api/v1/documents/'.$media->uuid);
 
         $response->assertStatus(204);
 
-        $this->assertDatabaseMissing('media', ['id' => $media->id]);
+        $this->assertDatabaseMissing('media', ['uuid' => $media->uuid]);
     });
 
     it('returns 404 for non-existent media', function (): void {
         $user = User::factory()->create();
         $token = $user->createToken('test-token')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
-            ->deleteJson('/api/v1/documents/99999');
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
+            ->deleteJson('/api/v1/documents/00000000-0000-0000-0000-000000000000');
 
         $response->assertStatus(404);
     });
 
     it('fails without authentication', function (): void {
-        $this->deleteJson('/api/v1/documents/1')->assertStatus(401);
+        $this->deleteJson('/api/v1/documents/00000000-0000-0000-0000-000000000000')->assertStatus(401);
     });
 });

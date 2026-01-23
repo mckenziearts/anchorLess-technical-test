@@ -30,5 +30,5 @@ Route::middleware(['auth:sanctum', 'throttle:authenticated'])->group(function ()
 
     Route::get('documents', ListDocumentsController::class)->name('api.v1.documents.index');
     Route::post('documents', UploadDocumentController::class)->name('api.v1.documents.store');
-    Route::delete('documents/{media}', DeleteDocumentController::class)->name('api.v1.documents.destroy');
+    Route::delete('documents/{media:uuid}', DeleteDocumentController::class)->name('api.v1.documents.destroy');
 });
