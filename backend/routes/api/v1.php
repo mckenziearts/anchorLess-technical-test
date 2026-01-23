@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\Document\DeleteDocumentController;
+use App\Http\Controllers\Api\V1\Document\ListDocumentsController;
+use App\Http\Controllers\Api\V1\Document\UploadDocumentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,4 +27,8 @@ Route::middleware('throttle:auth')->group(function (): void {
 Route::middleware(['auth:sanctum', 'throttle:authenticated'])->group(function (): void {
     Route::post('logout', [AuthController::class, 'logout'])->name('api.v1.logout');
     Route::get('me', [AuthController::class, 'me'])->name('api.v1.me');
+
+    Route::get('documents', ListDocumentsController::class)->name('api.v1.documents.index');
+    Route::post('documents', UploadDocumentController::class)->name('api.v1.documents.store');
+    Route::delete('documents/{media}', DeleteDocumentController::class)->name('api.v1.documents.destroy');
 });
