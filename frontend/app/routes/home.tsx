@@ -1,13 +1,13 @@
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { Login } from "~/auth/login";
 
-export function meta({}: Route.MetaArgs) {
+export function meta(_args: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "Login - Visa Folder" },
+    { name: "description", content: "Welcome to the visa folder management!" },
   ];
 }
 
 export default function Home() {
-  return <Welcome />;
+  return <Login />;
 }
