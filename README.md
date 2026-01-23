@@ -105,17 +105,47 @@ make npm install axios
 make npm run build
 ```
 
+## API Starter Kit
+
+This project uses the [Laravel API Kit](https://github.com/Grazulex/laravel-api-kit) as a base, providing token-based authentication via Laravel Sanctum, API versioning, and auto-generated documentation.
+
+### Create a user
+
+```bash
+curl -X POST http://localhost:8000/api/v1/register \
+ -H "Content-Type: application/json" \
+ -H "Accept: application/json" \
+ -d '{
+   "name": "John Doe",
+   "email": "john@example.com",
+   "password": "password123",
+   "password_confirmation": "password123"
+ }'
+```
+
+For more examples (login, logout, etc.), refer to the [starter kit documentation](https://github.com/Grazulex/laravel-api-kit).
+
+### API Documentation
+
+The full API documentation is available at: [http://localhost:8000/docs/api](http://localhost:8000/docs/api)
+
+### Insomnia Collection
+
+An Insomnia collection is available at the root of the project (`insomnia.json`) with all API endpoints pre-configured for testing.
+
 ## Project structure
 
 ```
 .
 ├── backend/          # Laravel API
 ├── frontend/         # React Router application
-├── docker/
-│   └── nginx/        # Nginx configuration
+├── .docker/
+│   ├── nginx/        # Nginx configuration
+│   └── php/          # PHP configuration
 ├── .github/
 │   └── workflows/    # GitHub Actions CI
 ├── docker-compose.yml
+├── insomnia.json     # Insomnia API collection
 ├── Makefile
 └── README.md
 ```
